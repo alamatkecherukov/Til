@@ -1,0 +1,1876 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#eceef3">
+<title>Тил — Мединский курс</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* ══════════════════════════════════════════
+     ТОКЕНЫ (из Street Shop)
+     ══════════════════════════════════════════ */
+  :root {
+    --bg: #eceef3;
+    --surface: #eceef3;
+    --text: #41465a;
+    --text-secondary: #6b7086;
+    --accent: #f28c28;
+    --accent-soft: rgba(242, 140, 40, 0.12);
+    --success: #2d9d6f;
+    --success-soft: #e6f0e9;
+    --danger: #d94646;
+    --danger-soft: #f5e6e6;
+    --gold: #c99a1a;
+    --gold-soft: #f5eed6;
+
+    --shadow-dark: #c6c9d6;
+    --shadow-light: #ffffff;
+
+    --shadow-out: 9px 9px 18px var(--shadow-dark), -9px -9px 18px var(--shadow-light);
+    --shadow-out-sm: 5px 5px 10px var(--shadow-dark), -5px -5px 10px var(--shadow-light);
+    --shadow-out-xs: 3px 3px 6px var(--shadow-dark), -3px -3px 6px var(--shadow-light);
+    --shadow-in: inset 6px 6px 12px var(--shadow-dark), inset -6px -6px 12px var(--shadow-light);
+    --shadow-in-sm: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light);
+    --shadow-in-xs: inset 2px 2px 5px var(--shadow-dark), inset -2px -2px 5px var(--shadow-light);
+    --shadow-flat: 0 2px 6px rgba(198, 201, 214, 0.45);
+
+    --radius-lg: 26px;
+    --radius-md: 16px;
+    --radius-sm: 11px;
+    --radius-xs: 8px;
+
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+    --tabbar-h: 64px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button, input, select, textarea { font-family: inherit; }
+
+  :where(button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  .ar { font-family: 'Amiri', 'Montserrat', serif; unicode-bidi: plaintext; }
+
+  .pressable {
+    transition: transform 100ms var(--ease-out), box-shadow 100ms var(--ease-out);
+    touch-action: manipulation;
+    user-select: none;
+  }
+  .pressable:active { transform: scale(0.97); transition-duration: 0ms; }
+  .pressable.accent-press:active { transform: scale(1.04); }
+  .pressable.small-press:active { transform: scale(0.93); }
+
+  /* ══════════════════════════════════════════
+     ШАПКА
+     ══════════════════════════════════════════ */
+  .site-header {
+    position: sticky; top: 0; z-index: 60;
+    background: rgba(236, 238, 243, 0.9);
+    backdrop-filter: blur(12px);
+    padding: 12px 0 8px;
+  }
+  .header-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap;
+    max-width: 1280px; margin: 0 auto; padding: 0 16px;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo-badge {
+    width: 44px; height: 44px; border-radius: 14px;
+    display: grid; place-items: center;
+    box-shadow: var(--shadow-out-sm);
+    font-weight: 800; font-size: 20px; color: var(--accent);
+    background: var(--surface);
+    font-family: 'Amiri', serif;
+  }
+  .logo-text { display: flex; flex-direction: column; }
+  .logo-title {
+    font-weight: 800; font-size: 15px; letter-spacing: 0.06em;
+    color: var(--text); text-transform: uppercase;
+  }
+  .logo-sub {
+    font-size: 8px; font-weight: 700; letter-spacing: 0.18em;
+    color: var(--text-secondary); text-transform: uppercase;
+  }
+
+  .header-actions { display: flex; align-items: center; gap: 8px; }
+  .header-stats { display: flex; gap: 6px; }
+  .hstat {
+    display: flex; flex-direction: column; align-items: center;
+    padding: 6px 10px; border-radius: 11px;
+    box-shadow: var(--shadow-out-xs);
+    min-width: 48px;
+  }
+  .hstat-val {
+    font-size: 13px; font-weight: 800; color: var(--accent); line-height: 1.1;
+  }
+  .hstat-val.streak { color: var(--gold); }
+  .hstat-lbl {
+    font-size: 7px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--text-secondary); margin-top: 2px;
+  }
+
+  .icon-btn {
+    width: 42px; height: 42px; border-radius: 13px; border: none;
+    background: var(--surface); box-shadow: var(--shadow-out-sm);
+    display: grid; place-items: center; color: var(--text);
+    cursor: pointer; position: relative; font-size: 17px; font-weight: 700;
+  }
+  .icon-btn.active { box-shadow: var(--shadow-in-sm); color: var(--accent); }
+
+  /* ══════════════════════════════════════════
+     ОСНОВНОЙ КОНТЕНТ
+     ══════════════════════════════════════════ */
+  main {
+    flex: 1;
+    padding: 18px 16px 100px;
+    max-width: 1280px; margin: 0 auto; width: 100%;
+  }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  h2 {
+    font-size: 22px; font-weight: 800; color: var(--text);
+    letter-spacing: -0.01em; margin-bottom: 14px;
+  }
+  h3 { font-size: 14px; font-weight: 800; color: var(--text); margin-bottom: 10px; }
+  p { line-height: 1.6; }
+
+  /* ══════════════════════════════════════════
+     КНОПКИ
+     ══════════════════════════════════════════ */
+  .btn {
+    border: none; cursor: pointer;
+    padding: 11px 18px; border-radius: 12px;
+    font-size: 11px; font-weight: 800; letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--surface); box-shadow: var(--shadow-out-sm);
+    color: var(--text);
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn-primary { color: #fff; background: var(--accent); box-shadow: 0 6px 14px rgba(242, 140, 40, 0.35); }
+  .btn-secondary { color: var(--text-secondary); }
+  .btn-danger { color: var(--danger); }
+  .btn-success { color: var(--success); }
+  .btn-sm { padding: 8px 14px; font-size: 10px; border-radius: 10px; }
+  .btn-lg { padding: 14px 26px; font-size: 12px; border-radius: 14px; }
+  .btn-full { width: 100%; }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
+  .btn.active { box-shadow: var(--shadow-in-sm); color: var(--accent); }
+
+  /* ══════════════════════════════════════════
+     ПОЛЯ ВВОДА
+     ══════════════════════════════════════════ */
+  input, textarea, select {
+    width: 100%; background: var(--surface); border: none;
+    border-radius: 12px; color: var(--text);
+    font-size: 13px; font-weight: 600; padding: 12px 14px;
+    outline: none;
+    box-shadow: var(--shadow-in-sm);
+  }
+  input::placeholder, textarea::placeholder { color: var(--text-secondary); font-weight: 500; }
+  textarea { resize: vertical; min-height: 80px; }
+  input.ar-input {
+    font-family: 'Amiri', serif; font-size: 20px;
+    text-align: right; direction: rtl;
+  }
+  label {
+    display: block; font-size: 9px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--text-secondary); margin-bottom: 6px;
+  }
+
+  /* ══════════════════════════════════════════
+     КАРТОЧКИ
+     ══════════════════════════════════════════ */
+  .card {
+    background: var(--surface); border-radius: var(--radius-lg);
+    padding: 18px; margin-bottom: 14px;
+    box-shadow: var(--shadow-flat);
+  }
+
+  /* ══════════════════════════════════════════
+     КУРС — список книг/уроков
+     ══════════════════════════════════════════ */
+  .book-header {
+    display: flex; align-items: center; gap: 14px;
+    padding: 18px; margin-bottom: 16px;
+    background: var(--surface); border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-out);
+  }
+  .book-icon { font-size: 30px; }
+  .book-title { font-size: 15px; font-weight: 800; color: var(--text); letter-spacing: 0.02em; }
+  .book-sub {
+    font-size: 14px; color: var(--accent);
+    margin-top: 2px; font-family: 'Amiri', serif; direction: rtl;
+  }
+
+  .lesson-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 14px;
+  }
+  .lesson-card {
+    background: var(--surface); border-radius: var(--radius-lg);
+    padding: 16px; cursor: pointer;
+    box-shadow: var(--shadow-flat);
+    display: flex; flex-direction: column; gap: 10px;
+    transition: box-shadow 150ms var(--ease-out), transform 150ms var(--ease-out);
+  }
+  .lesson-card:hover { box-shadow: var(--shadow-out-sm); transform: translateY(-2px); }
+  .lesson-num {
+    font-size: 9px; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--text-secondary);
+  }
+  .lesson-title {
+    font-size: 18px; font-weight: 700; color: var(--text);
+    font-family: 'Amiri', serif; direction: rtl; text-align: right;
+  }
+  .lesson-progress-row {
+    display: flex; align-items: center; gap: 8px;
+  }
+  .mini-bar {
+    flex: 1; height: 5px; border-radius: 3px;
+    background: var(--bg); box-shadow: var(--shadow-in-xs);
+    overflow: hidden;
+  }
+  .mini-bar-fill {
+    height: 100%; border-radius: 3px;
+    background: var(--accent);
+    transition: width 0.4s var(--ease-out);
+  }
+  .readiness { font-size: 11px; font-weight: 800; }
+  .readiness.ready { color: var(--success); }
+  .readiness.almost { color: var(--gold); }
+  .readiness.notready { color: var(--text-secondary); }
+
+  /* ══════════════════════════════════════════
+     ДЕТАЛИ УРОКА
+     ══════════════════════════════════════════ */
+  .back-btn {
+    background: transparent; border: none; cursor: pointer;
+    color: var(--text-secondary); font-size: 11px; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 4px 0; margin-bottom: 10px;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .back-btn:hover { color: var(--accent); }
+
+  .sub-tabs { display: flex; gap: 8px; margin-bottom: 16px; overflow-x: auto; padding-bottom: 4px; }
+  .sub-tab {
+    padding: 10px 16px; border-radius: 11px; border: none;
+    background: var(--surface); box-shadow: var(--shadow-out-xs);
+    color: var(--text-secondary); font-size: 10px; font-weight: 800;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    cursor: pointer; white-space: nowrap;
+  }
+  .sub-tab.active { box-shadow: var(--shadow-in-xs); color: var(--accent); }
+
+  /* ── Слова ── */
+  .word-list { display: flex; flex-direction: column; gap: 10px; }
+  .word-item {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap;
+    background: var(--surface); border-radius: var(--radius-md);
+    padding: 12px 14px;
+    box-shadow: var(--shadow-flat);
+  }
+  .wi-ar {
+    font-family: 'Amiri', serif; font-size: 24px; font-weight: 700;
+    direction: rtl; color: var(--text); flex: 0 0 auto;
+  }
+  .wi-ru {
+    font-size: 13px; font-weight: 700; color: var(--text);
+    flex: 1; min-width: 100px;
+  }
+  .wi-status {
+    font-size: 9px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--text-secondary); margin-top: 2px;
+  }
+  .wi-root {
+    font-family: 'Amiri', serif; font-size: 14px; font-weight: 700;
+    color: var(--gold); background: var(--gold-soft);
+    padding: 3px 10px; border-radius: 8px;
+    direction: rtl; cursor: pointer;
+    box-shadow: var(--shadow-out-xs);
+    transition: box-shadow 150ms;
+  }
+  .wi-root:hover { box-shadow: var(--shadow-in-xs); }
+  .wi-actions { display: flex; gap: 6px; }
+  .icon-sm {
+    width: 34px; height: 34px; border-radius: 11px; border: none;
+    background: var(--surface); box-shadow: var(--shadow-out-xs);
+    color: var(--text); cursor: pointer;
+    display: grid; place-items: center; font-size: 14px;
+  }
+  .icon-sm:active { box-shadow: var(--shadow-in-xs); transform: scale(0.95); }
+  .icon-sm.playing { box-shadow: var(--shadow-in-xs); color: var(--accent); }
+
+  /* ── Грамматика ── */
+  .grammar-item {
+    background: var(--surface); border-radius: var(--radius-md);
+    padding: 16px; margin-bottom: 10px;
+    box-shadow: var(--shadow-flat);
+  }
+  .grammar-title { font-size: 14px; font-weight: 800; color: var(--text); }
+  .grammar-body {
+    font-size: 12px; font-weight: 500; color: var(--text-secondary);
+    line-height: 1.6; margin: 10px 0 12px;
+  }
+  .grammar-examples { display: flex; flex-direction: column; gap: 8px; }
+  .g-example {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px; border-radius: 12px;
+    box-shadow: var(--shadow-in-xs);
+  }
+  .g-example .ar { font-family: 'Amiri', serif; font-size: 18px; direction: rtl; flex: 1; color: var(--text); }
+  .g-example .ru { font-size: 12px; font-weight: 600; color: var(--text-secondary); flex: 1; }
+
+  /* ── Упражнения ── */
+  .exercise-item {
+    background: var(--surface); border-radius: var(--radius-md);
+    padding: 16px; margin-bottom: 10px;
+    box-shadow: var(--shadow-flat);
+  }
+  .exercise-item.solved { background: var(--success-soft); }
+  .ex-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .ex-type {
+    font-size: 9px; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--text-secondary);
+  }
+  .ex-solved-badge { color: var(--success); font-size: 16px; font-weight: 800; }
+  .ex-prompt {
+    font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 12px;
+  }
+  .ex-prompt .ar { font-family: 'Amiri', serif; font-size: 22px; }
+  .ex-answer-row { display: flex; gap: 8px; }
+  .ex-answer-row input { flex: 1; }
+  .ex-feedback { margin-top: 8px; font-size: 12px; font-weight: 700; }
+  .ex-feedback.correct { color: var(--success); }
+  .ex-feedback.close { color: var(--gold); }
+  .ex-feedback.wrong { color: var(--danger); }
+  .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .choice-btn {
+    padding: 12px 14px; border-radius: 12px; border: none;
+    background: var(--surface); box-shadow: var(--shadow-out-xs);
+    cursor: pointer; font-family: 'Amiri', serif; font-size: 18px;
+    font-weight: 700; color: var(--text); direction: rtl;
+    transition: box-shadow 150ms, transform 100ms;
+  }
+  .choice-btn:active { transform: scale(0.97); }
+  .choice-btn.correct { box-shadow: var(--shadow-in-xs); color: var(--success); }
+  .choice-btn.wrong { box-shadow: var(--shadow-in-xs); color: var(--danger); }
+  .choice-btn.ru { font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700; direction: ltr; }
+
+  /* ══════════════════════════════════════════
+     FLIP CARD (повторение)
+     ══════════════════════════════════════════ */
+  .practice-wrap { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+
+  .flip-card {
+    width: 100%; max-width: 520px; height: 240px;
+    perspective: 1000px; cursor: pointer;
+  }
+  .flip-inner {
+    width: 100%; height: 100%; position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .flip-inner.flipped { transform: rotateY(180deg); }
+  .flip-front, .flip-back {
+    position: absolute; width: 100%; height: 100%;
+    backface-visibility: hidden;
+    border-radius: var(--radius-lg);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 8px;
+    padding: 24px; text-align: center;
+    box-shadow: var(--shadow-out);
+  }
+  .flip-front { background: var(--surface); }
+  .flip-back { background: var(--success-soft); transform: rotateY(180deg); }
+
+  .card-word {
+    font-family: 'Amiri', serif; font-size: 44px; font-weight: 700;
+    direction: rtl; color: var(--text); line-height: 1.1;
+  }
+  .card-trans {
+    font-size: 26px; font-weight: 800; color: var(--success);
+  }
+  .card-hint {
+    font-size: 9px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--text-secondary);
+  }
+  .card-prompt {
+    font-size: 10px; font-weight: 600; color: var(--text-secondary);
+    margin-top: 4px;
+  }
+
+  .rating-btns { display: flex; gap: 8px; width: 100%; max-width: 520px; }
+  .rating-btns .btn { flex: 1; font-size: 10px; padding: 12px 6px; }
+
+  .progress-bar-wrap {
+    width: 100%; max-width: 520px; height: 6px;
+    border-radius: 4px; background: var(--bg);
+    box-shadow: var(--shadow-in-xs); overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%; border-radius: 4px;
+    background: var(--accent);
+    transition: width 0.4s var(--ease-out);
+  }
+
+  .empty-state {
+    text-align: center; padding: 50px 20px; color: var(--text-secondary);
+  }
+  .empty-state .icon { font-size: 44px; margin-bottom: 10px; }
+  .empty-state p { font-size: 13px; font-weight: 600; }
+
+  .session-done { text-align: center; padding: 50px 20px; }
+  .session-done .big { font-size: 52px; }
+  .session-done h3 { font-size: 20px; font-weight: 800; margin: 10px 0 6px; }
+  .session-done p { font-size: 13px; color: var(--text-secondary); margin-bottom: 16px; }
+
+  /* ══════════════════════════════════════════
+     СПРЯЖЕНИЕ
+     ══════════════════════════════════════════ */
+  .verb-picker { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .verb-chip {
+    padding: 10px 14px; border-radius: 13px; border: none;
+    background: var(--surface); box-shadow: var(--shadow-out-xs);
+    cursor: pointer; display: flex; flex-direction: column;
+    align-items: center; gap: 2px; min-width: 84px;
+    transition: box-shadow 150ms, transform 100ms;
+  }
+  .verb-chip:active { transform: scale(0.97); }
+  .verb-chip.active { box-shadow: var(--shadow-in-xs); }
+  .verb-chip .ar { font-family: 'Amiri', serif; font-size: 18px; font-weight: 700; direction: rtl; color: var(--text); }
+  .verb-chip.active .ar { color: var(--accent); }
+  .verb-chip .ru { font-size: 9px; font-weight: 700; color: var(--text-secondary); }
+
+  .conj-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .conj-table th {
+    text-align: left; padding: 10px 12px;
+    font-size: 9px; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--text-secondary);
+    border-bottom: 1px solid var(--shadow-dark);
+  }
+  .conj-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(198, 201, 214, 0.5);
+  }
+  .conj-table tr:last-child td { border-bottom: none; }
+  .conj-table td.pron { color: var(--text-secondary); font-size: 11px; font-weight: 600; }
+  .conj-table td.form {
+    font-family: 'Amiri', serif; font-size: 19px; font-weight: 700;
+    direction: rtl; color: var(--text); cursor: pointer;
+    transition: color 150ms;
+  }
+  .conj-table td.form:hover { color: var(--accent); }
+
+  .conj-trainer {
+    background: var(--surface); border-radius: var(--radius-lg);
+    padding: 20px; margin-top: 16px;
+    box-shadow: var(--shadow-flat);
+  }
+  .conj-q { text-align: center; margin-bottom: 16px; }
+  .conj-q .pron {
+    font-family: 'Amiri', serif; font-size: 28px; font-weight: 700;
+    direction: rtl; color: var(--accent);
+  }
+  .conj-q .verb {
+    font-size: 11px; font-weight: 700; color: var(--text-secondary);
+    margin-top: 4px; text-transform: uppercase; letter-spacing: 0.1em;
+  }
+  .conj-answer { display: flex; gap: 8px; }
+
+  /* ══════════════════════════════════════════
+     КОРНИ
+     ══════════════════════════════════════════ */
+  .root-group {
+    background: var(--surface); border-radius: var(--radius-lg);
+    padding: 16px; margin-bottom: 12px;
+    box-shadow: var(--shadow-flat);
+    transition: box-shadow 0.3s;
+  }
+  .root-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .root-name {
+    font-family: 'Amiri', serif; font-size: 24px; font-weight: 700;
+    color: var(--gold); direction: rtl; letter-spacing: 4px;
+  }
+  .root-count {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--text-secondary);
+  }
+  .root-words { display: flex; flex-wrap: wrap; gap: 8px; }
+  .root-word {
+    background: var(--bg); border-radius: 11px;
+    padding: 8px 12px; display: flex; gap: 8px; align-items: center;
+    box-shadow: var(--shadow-in-xs);
+  }
+  .root-word .ar { font-family: 'Amiri', serif; font-size: 18px; font-weight: 700; direction: rtl; color: var(--text); }
+  .root-word .ru { font-size: 11px; font-weight: 600; color: var(--text-secondary); }
+  .root-word .lesson-tag {
+    font-size: 8px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--accent);
+  }
+
+  /* ══════════════════════════════════════════
+     ПРОГРЕСС
+     ══════════════════════════════════════════ */
+  .stat-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px; margin-bottom: 16px;
+  }
+  .stat-card {
+    background: var(--surface); border-radius: var(--radius-md);
+    padding: 18px 12px; text-align: center;
+    box-shadow: var(--shadow-out-sm);
+  }
+  .stat-card .val {
+    font-size: 24px; font-weight: 800; color: var(--accent);
+    line-height: 1.1;
+  }
+  .stat-card .val.streak { color: var(--gold); }
+  .stat-card .val.xp { color: var(--accent); }
+  .stat-card .val.success { color: var(--success); }
+  .stat-card .val.danger { color: var(--danger); }
+  .stat-card .lbl {
+    font-size: 9px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--text-secondary); margin-top: 6px;
+  }
+
+  .daily-goal {
+    background: var(--surface); border-radius: var(--radius-lg);
+    padding: 18px; margin-bottom: 16px;
+    box-shadow: var(--shadow-flat);
+  }
+  .goal-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+  .goal-progress {
+    height: 8px; border-radius: 4px;
+    background: var(--bg); box-shadow: var(--shadow-in-xs);
+    overflow: hidden; margin-bottom: 8px;
+  }
+  .goal-progress .fill {
+    height: 100%; border-radius: 4px;
+    background: var(--accent);
+    transition: width 0.4s var(--ease-out);
+  }
+
+  /* ══════════════════════════════════════════
+     АРАБСКАЯ КЛАВИАТУРА (bottom sheet)
+     ══════════════════════════════════════════ */
+  .arabic-kb {
+    position: fixed; bottom: var(--tabbar-h); left: 0; right: 0;
+    background: var(--bg); border-top: 1px solid rgba(198, 201, 214, 0.5);
+    border-radius: 24px 24px 0 0;
+    padding: 10px 8px;
+    display: none; z-index: 200;
+    box-shadow: 0 -8px 24px rgba(198, 201, 214, 0.5);
+    animation: kbUp 240ms var(--ease-out);
+  }
+  @keyframes kbUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+  .arabic-kb.open { display: block; }
+  .kb-row { display: flex; justify-content: center; gap: 4px; margin-bottom: 4px; }
+  .kb-key {
+    background: var(--surface); border: none; color: var(--text);
+    border-radius: 9px; padding: 10px 10px;
+    font-family: 'Amiri', serif; font-size: 20px; font-weight: 700;
+    cursor: pointer; min-width: 36px;
+    box-shadow: var(--shadow-out-xs);
+    transition: box-shadow 100ms, transform 100ms;
+  }
+  .kb-key:active { box-shadow: var(--shadow-in-xs); transform: scale(0.95); }
+  .kb-key.wide {
+    min-width: 70px; font-size: 11px; font-weight: 800;
+    font-family: 'Montserrat', sans-serif; text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* ══════════════════════════════════════════
+     ТОСТ
+     ══════════════════════════════════════════ */
+  .toast {
+    position: fixed; left: 50%; bottom: calc(var(--tabbar-h) + 20px);
+    transform: translateX(-50%);
+    background: var(--surface); box-shadow: var(--shadow-out-sm);
+    border-radius: 14px; padding: 12px 20px;
+    font-size: 12px; font-weight: 800; color: var(--text);
+    z-index: 9999; text-align: center; max-width: 320px;
+    animation: toastIn 240ms var(--ease-spring);
+    transition: opacity 0.4s;
+  }
+  @keyframes toastIn {
+    from { opacity: 0; transform: translateX(-50%) translateY(10px) scale(0.96); }
+    to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+  }
+
+  /* ══════════════════════════════════════════
+     BOTTOM TABBAR
+     ══════════════════════════════════════════ */
+  .tabbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 80;
+    height: var(--tabbar-h);
+    background: rgba(236, 238, 243, 0.94);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(198, 201, 214, 0.5);
+    display: flex;
+    align-items: center; justify-content: space-around;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .tab-btn {
+    border: none; background: transparent; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    font-size: 9px; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--text-secondary);
+    padding: 8px 10px; border-radius: 12px;
+    position: relative;
+    transition: color 150ms;
+  }
+  .tab-btn svg { width: 22px; height: 22px; }
+  .tab-btn.active { color: var(--accent); }
+  .tab-btn .tab-badge {
+    position: absolute; top: 2px; right: 4px;
+    min-width: 16px; height: 16px; padding: 0 4px;
+    border-radius: 99px; background: var(--accent); color: #fff;
+    font-size: 9px; font-weight: 800;
+    display: none; place-items: center;
+  }
+  .tab-btn .tab-badge.visible { display: grid; }
+
+  /* ══════════════════════════════════════════
+     АДАПТИВ
+     ══════════════════════════════════════════ */
+  @media (min-width: 821px) {
+    .tabbar {
+      left: 50%; right: auto;
+      transform: translateX(-50%);
+      bottom: 16px;
+      max-width: 560px;
+      border-radius: 20px;
+      box-shadow: var(--shadow-out);
+      border-top: none;
+    }
+    .arabic-kb {
+      bottom: 90px;
+      left: 50%; right: auto;
+      transform: translateX(-50%);
+      max-width: 560px;
+      border-radius: 20px 20px 0 0;
+    }
+    .toast { bottom: 100px; }
+  }
+
+  @media (max-width: 640px) {
+    .header-inner { padding: 0 12px; }
+    main { padding: 14px 12px 100px; }
+    h2 { font-size: 19px; }
+    .lesson-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+    .card-word { font-size: 34px; }
+    .flip-card { height: 210px; }
+    .conj-table td.form { font-size: 15px; }
+    .hstat { padding: 5px 8px; min-width: 40px; }
+    .hstat-val { font-size: 12px; }
+    .icon-btn { width: 38px; height: 38px; font-size: 15px; }
+    .logo-title { font-size: 13px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+    .pressable:active { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════ ШАПКА ═══════ -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#" class="logo" aria-label="Тил — на главную">
+      <div class="logo-badge ar">ت</div>
+      <div class="logo-text">
+        <span class="logo-title">Тил</span>
+        <span class="logo-sub">Мединский курс</span>
+      </div>
+    </a>
+
+    <div class="header-actions">
+      <div class="header-stats">
+        <div class="hstat">
+          <div class="hstat-val streak" id="s-streak">🔥 0</div>
+          <div class="hstat-lbl">Streak</div>
+        </div>
+        <div class="hstat">
+          <div class="hstat-val" id="s-xp">0</div>
+          <div class="hstat-lbl">XP</div>
+        </div>
+        <div class="hstat">
+          <div class="hstat-val" id="s-due">0</div>
+          <div class="hstat-lbl">К повт.</div>
+        </div>
+      </div>
+      <button class="icon-btn pressable small-press active" id="tashkeel-btn" title="Огласовки">َ</button>
+      <button class="icon-btn pressable small-press" id="sound-btn" title="Звук">🔊</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="section active" id="sec-course"></section>
+  <section class="section" id="sec-practice"></section>
+  <section class="section" id="sec-conjugation"></section>
+  <section class="section" id="sec-roots"></section>
+  <section class="section" id="sec-progress"></section>
+</main>
+
+<!-- ═══════ АРАБСКАЯ КЛАВИАТУРА ═══════ -->
+<div class="arabic-kb" id="arabic-kb"></div>
+
+<!-- ═══════ TABBAR ═══════ -->
+<nav class="tabbar">
+  <button class="tab tab-btn active" data-screen="course">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+    </svg>
+    <span>Курс</span>
+  </button>
+  <button class="tab tab-btn" data-screen="practice">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12a9 9 0 0 1-9 9 9 9 0 0 1-6.36-2.64"/>
+      <path d="M3 12a9 9 0 0 1 9-9 9 9 0 0 1 6.36 2.64"/>
+      <polyline points="21 3 21 9 15 9"/>
+      <polyline points="3 21 3 15 9 15"/>
+    </svg>
+    <span>Повтор</span>
+    <span class="tab-badge" id="tab-badge-due">0</span>
+  </button>
+  <button class="tab tab-btn" data-screen="conjugation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 7V5a2 2 0 0 1 2-2h2"/>
+      <path d="M17 3h2a2 2 0 0 1 2 2v2"/>
+      <path d="M21 17v2a2 2 0 0 1-2 2h-2"/>
+      <path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
+      <path d="M8 8h8v8H8z"/>
+    </svg>
+    <span>Спряж.</span>
+  </button>
+  <button class="tab tab-btn" data-screen="roots">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2v8"/>
+      <path d="M5 10l7 4 7-4"/>
+      <path d="M5 22l7-4 7 4"/>
+      <path d="M12 14v8"/>
+    </svg>
+    <span>Корни</span>
+  </button>
+  <button class="tab tab-btn" data-screen="progress">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 3v18h18"/>
+      <path d="M7 14l4-4 3 3 5-6"/>
+    </svg>
+    <span>Прогресс</span>
+  </button>
+</nav>
+
+<script>
+/* ═══════════════════════════════════════════════════════════
+   ДАННЫЕ КУРСА — Мединский курс, Книга 1 (уроки 1–3)
+   ═══════════════════════════════════════════════════════════ */
+const COURSE = {
+  id: 'madinah-b1',
+  title: 'Мединский курс',
+  arabic: 'دُرُوسُ اللُّغَةِ العَرَبِيَّة',
+  books: [{
+    id: 'book1',
+    title: 'Книга 1',
+    subtitle: 'دُرُوسُ اللُّغَةِ العَرَبِيَّة — الجُزْءُ الأَوَّل',
+    icon: '📖',
+    lessons: [
+      {
+        id: 'b1l1', number: 1, title: 'Урок 1', topic: 'هَذَا / هَذِهِ',
+        words: [
+          { id: 'w_kitab', ar: 'كِتَابٌ', ru: 'книга', root: 'ك ت ب', hint: 'kitāb' },
+          { id: 'w_qalam', ar: 'قَلَمٌ', ru: 'ручка', root: 'ق ل م', hint: 'qalam' },
+          { id: 'w_bab', ar: 'بَابٌ', ru: 'дверь', root: 'ب و ب', hint: 'bāb' },
+          { id: 'w_bayt', ar: 'بَيْتٌ', ru: 'дом', root: 'ب ي ت', hint: 'bayt' },
+          { id: 'w_masjid', ar: 'مَسْجِدٌ', ru: 'мечеть', root: 'س ج د', hint: 'masjid' },
+          { id: 'w_walad', ar: 'وَلَدٌ', ru: 'мальчик', root: 'و ل د', hint: 'walad' },
+          { id: 'w_rajul', ar: 'رَجُلٌ', ru: 'мужчина', root: 'ر ج ل', hint: 'rajul' },
+          { id: 'w_kalb', ar: 'كَلْبٌ', ru: 'собака', root: 'ك ل ب', hint: 'kalb' },
+          { id: 'w_himar', ar: 'حِمَارٌ', ru: 'осёл', root: 'ح م ر', hint: 'ḥimār' },
+          { id: 'w_dik', ar: 'دِيكٌ', ru: 'петух', root: 'د ي ك', hint: 'dīk' },
+          { id: 'w_qamis', ar: 'قَمِيصٌ', ru: 'рубашка', root: 'ق م ص', hint: 'qamīṣ' },
+          { id: 'w_dinar', ar: 'دِينَارٌ', ru: 'динар', root: 'د ي ن', hint: 'dīnār' },
+        ],
+        grammar: [
+          {
+            id: 'g_b1l1_1', title: 'هَذَا — «это» (мужской род)',
+            body: 'Указательное местоимение هَذَا используется для предметов мужского рода: هَذَا كِتَابٌ — «это книга».',
+            examples: [
+              { ar: 'هَذَا كِتَابٌ', ru: 'это книга' },
+              { ar: 'هَذَا بَيْتٌ', ru: 'это дом' },
+              { ar: 'هَذَا مَسْجِدٌ', ru: 'это мечеть' },
+            ],
+          },
+          {
+            id: 'g_b1l1_2', title: 'هَذِهِ — «это» (женский род)',
+            body: 'Для предметов женского рода используется هَذِهِ. Признак женского рода — окончание ة (та марбута): هَذِهِ مَدْرَسَةٌ.',
+            examples: [
+              { ar: 'هَذِهِ مَدْرَسَةٌ', ru: 'это школа' },
+              { ar: 'هَذِهِ سَيَّارَةٌ', ru: 'это машина' },
+            ],
+          },
+        ],
+        exercises: [
+          { id: 'e_b1l1_1', type: 'fill', prompt: 'هَذَا ___ (книга)', answer: 'كِتَابٌ', hint: 'именительный падеж с танвином' },
+          { id: 'e_b1l1_2', type: 'fill', prompt: 'هَذِهِ ___ (машина)', answer: 'سَيَّارَةٌ', hint: 'женский род, та марбута' },
+          { id: 'e_b1l1_3', type: 'choice', prompt: 'هَذَا ___', choices: ['كِتَابٌ', 'مَدْرَسَةٌ', 'سَيَّارَةٌ', 'قَهْوَةٌ'], answer: 'كِتَابٌ', hint: 'мужской род' },
+          { id: 'e_b1l1_4', type: 'root', prompt: 'Какой корень у слова مَكْتَبَةٌ ?', choices: ['ك ت ب', 'م ك ت', 'ت ب ة', 'م ت ب'], answer: 'ك ت ب' },
+        ],
+      },
+      {
+        id: 'b1l2', number: 2, title: 'Урок 2', topic: 'الـ (артикль)',
+        words: [
+          { id: 'w_miftah', ar: 'مِفْتَاحٌ', ru: 'ключ', root: 'ف ت ح', hint: 'miftāḥ' },
+          { id: 'w_sarir', ar: 'سَرِيرٌ', ru: 'кровать', root: 'س ر ر', hint: 'sarīr' },
+          { id: 'w_kursi', ar: 'كُرْسِيٌّ', ru: 'стул', root: 'ك ر س', hint: 'kursī' },
+          { id: 'w_ma', ar: 'مَاءٌ', ru: 'вода', root: 'م و ه', hint: 'māʾ' },
+          { id: 'w_khubz', ar: 'خُبْزٌ', ru: 'хлеб', root: 'خ ب ز', hint: 'khubz' },
+          { id: 'w_laban', ar: 'لَبَنٌ', ru: 'молоко', root: 'ل ب ن', hint: 'laban' },
+          { id: 'w_shay', ar: 'شَايٌ', ru: 'чай', root: 'ش ي ي', hint: 'shāy' },
+          { id: 'w_qahwa', ar: 'قَهْوَةٌ', ru: 'кофе', root: 'ق ه و', hint: 'qahwa' },
+          { id: 'w_suq', ar: 'سُوقٌ', ru: 'рынок', root: 'س و ق', hint: 'sūq' },
+          { id: 'w_madrasa', ar: 'مَدْرَسَةٌ', ru: 'школа', root: 'د ر س', hint: 'madrasa' },
+        ],
+        grammar: [
+          {
+            id: 'g_b1l2_1', title: 'Определённый артикль الـ',
+            body: 'Артикль الـ (al-) ставится перед словом и делает его определённым: بَيْتٌ «дом» → البَيْتُ «этот дом».',
+            examples: [
+              { ar: 'البَيْتُ', ru: 'дом (определённый)' },
+              { ar: 'الكِتَابُ', ru: 'книга (определённая)' },
+            ],
+          },
+          {
+            id: 'g_b1l2_2', title: 'Вопросы مَا؟ и مَنْ؟',
+            body: 'مَا? — «что?» (о неодушевлённых), مَنْ? — «кто?» (об одушевлённых).',
+            examples: [
+              { ar: 'مَا هَذَا؟ هَذَا كِتَابٌ', ru: 'Что это? Это книга.' },
+              { ar: 'مَنْ هَذَا؟ هَذَا رَجُلٌ', ru: 'Кто это? Это мужчина.' },
+            ],
+          },
+        ],
+        exercises: [
+          { id: 'e_b1l2_1', type: 'fill', prompt: '___ بَيْتُ (дом — с артиклем)', answer: 'البَيْتُ', hint: 'артикль الـ' },
+          { id: 'e_b1l2_2', type: 'choice', prompt: 'مَنْ هَذَا؟ (кто это?)', choices: ['هَذَا رَجُلٌ', 'هَذَا كِتَابٌ', 'هَذَا بَيْتٌ', 'هَذَا مِفْتَاحٌ'], answer: 'هَذَا رَجُلٌ' },
+          { id: 'e_b1l2_3', type: 'root', prompt: 'Какой корень у слова مِفْتَاحٌ ?', choices: ['ف ت ح', 'م ف ت', 'ت ا ح', 'ف ت ت'], answer: 'ف ت ح' },
+        ],
+      },
+      {
+        id: 'b1l3', number: 3, title: 'Урок 3', topic: 'فِي / مِنْ / إِلَى',
+        words: [
+          { id: 'w_sayyara', ar: 'سَيَّارَةٌ', ru: 'машина', root: 'س ي ر', hint: 'sayyāra' },
+          { id: 'w_hafla', ar: 'حَافِلَةٌ', ru: 'автобус', root: 'ح ف ل', hint: 'ḥāfila' },
+          { id: 'w_taira', ar: 'طَائِرَةٌ', ru: 'самолёт', root: 'ط ي ر', hint: 'ṭāʾira' },
+          { id: 'w_qitar', ar: 'قِطَارٌ', ru: 'поезд', root: 'ق ط ر', hint: 'qiṭār' },
+          { id: 'w_matbakh', ar: 'مَطْبَخٌ', ru: 'кухня', root: 'ط ب خ', hint: 'maṭbakh' },
+          { id: 'w_hammam', ar: 'حَمَّامٌ', ru: 'ванная', root: 'ح م م', hint: 'ḥammām' },
+          { id: 'w_ghurfa', ar: 'غُرْفَةٌ', ru: 'комната', root: 'غ ر ف', hint: 'ghurfa' },
+          { id: 'w_dars', ar: 'دَرْسٌ', ru: 'урок', root: 'د ر س', hint: 'dars' },
+        ],
+        grammar: [
+          {
+            id: 'g_b1l3_1', title: 'Предлоги فِي / مِنْ / إِلَى',
+            body: 'فِي «в», مِنْ «из», إِلَى «в/к (направление)». Они требуют родительного падежа (касра).',
+            examples: [
+              { ar: 'البَيْتُ فِي المَدْرَسَةِ', ru: 'дом в школе' },
+              { ar: 'أَنَا مِنْ الرُّوسِيَا', ru: 'я из России' },
+              { ar: 'أَذْهَبُ إِلَى السُّوقِ', ru: 'я иду на рынок' },
+            ],
+          },
+        ],
+        exercises: [
+          { id: 'e_b1l3_1', type: 'fill', prompt: 'أَنَا ___ المَدْرَسَةِ (в школе)', answer: 'فِي', hint: 'предлог «в»' },
+          { id: 'e_b1l3_2', type: 'choice', prompt: 'أَذْهَبُ ___ السُّوقِ (иду на рынок)', choices: ['فِي', 'مِنْ', 'إِلَى', 'عَلَى'], answer: 'إِلَى' },
+        ],
+      },
+    ],
+  }],
+};
+
+const PRONOUNS = [
+  { id: 'ana', ar: 'أَنَا', ru: 'я' },
+  { id: 'anta', ar: 'أَنْتَ', ru: 'ты (м)' },
+  { id: 'anti', ar: 'أَنْتِ', ru: 'ты (ж)' },
+  { id: 'antuma', ar: 'أَنْتُمَا', ru: 'вы двое' },
+  { id: 'antum', ar: 'أَنْتُمْ', ru: 'вы (м)' },
+  { id: 'antunna', ar: 'أَنْتُنَّ', ru: 'вы (ж)' },
+  { id: 'huwa', ar: 'هُوَ', ru: 'он' },
+  { id: 'hiya', ar: 'هِيَ', ru: 'она' },
+  { id: 'huma', ar: 'هُمَا', ru: 'они двое' },
+  { id: 'hum', ar: 'هُمْ', ru: 'они (м)' },
+  { id: 'hunna', ar: 'هُنَّ', ru: 'они (ж)' },
+];
+
+const VERBS = [
+  {
+    id: 'kataba', ar: 'كَتَبَ', present: 'يَكْتُبُ', ru: 'писать', root: 'ك ت ب',
+    past: { ana: 'كَتَبْتُ', anta: 'كَتَبْتَ', anti: 'كَتَبْتِ', antuma: 'كَتَبْتُمَا', antum: 'كَتَبْتُمْ', antunna: 'كَتَبْتُنَّ', huwa: 'كَتَبَ', hiya: 'كَتَبَتْ', huma: 'كَتَبَا', hum: 'كَتَبُوا', hunna: 'كَتَبْنَ' },
+    presentForms: { ana: 'أَكْتُبُ', anta: 'تَكْتُبُ', anti: 'تَكْتُبِينَ', antuma: 'تَكْتُبَانِ', antum: 'تَكْتُبُونَ', antunna: 'تَكْتُبْنَ', huwa: 'يَكْتُبُ', hiya: 'تَكْتُبُ', huma: 'يَكْتُبَانِ', hum: 'يَكْتُبُونَ', hunna: 'يَكْتُبْنَ' },
+  },
+  {
+    id: 'darasa', ar: 'دَرَسَ', present: 'يَدْرُسُ', ru: 'учить', root: 'د ر س',
+    past: { ana: 'دَرَسْتُ', anta: 'دَرَسْتَ', anti: 'دَرَسْتِ', antuma: 'دَرَسْتُمَا', antum: 'دَرَسْتُمْ', antunna: 'دَرَسْتُنَّ', huwa: 'دَرَسَ', hiya: 'دَرَسَتْ', huma: 'دَرَسَا', hum: 'دَرَسُوا', hunna: 'دَرَسْنَ' },
+    presentForms: { ana: 'أَدْرُسُ', anta: 'تَدْرُسُ', anti: 'تَدْرُسِينَ', antuma: 'تَدْرُسَانِ', antum: 'تَدْرُسُونَ', antunna: 'تَدْرُسْنَ', huwa: 'يَدْرُسُ', hiya: 'تَدْرُسُ', huma: 'يَدْرُسَانِ', hum: 'يَدْرُسُونَ', hunna: 'يَدْرُسْنَ' },
+  },
+  {
+    id: 'dhahaba', ar: 'ذَهَبَ', present: 'يَذْهَبُ', ru: 'идти', root: 'ذ ه ب',
+    past: { ana: 'ذَهَبْتُ', anta: 'ذَهَبْتَ', anti: 'ذَهَبْتِ', antuma: 'ذَهَبْتُمَا', antum: 'ذَهَبْتُمْ', antunna: 'ذَهَبْتُنَّ', huwa: 'ذَهَبَ', hiya: 'ذَهَبَتْ', huma: 'ذَهَبَا', hum: 'ذَهَبُوا', hunna: 'ذَهَبْنَ' },
+    presentForms: { ana: 'أَذْهَبُ', anta: 'تَذْهَبُ', anti: 'تَذْهَبِينَ', antuma: 'تَذْهَبَانِ', antum: 'تَذْهَبُونَ', antunna: 'تَذْهَبْنَ', huwa: 'يَذْهَبُ', hiya: 'تَذْهَبُ', huma: 'يَذْهَبَانِ', hum: 'يَذْهَبُونَ', hunna: 'يَذْهَبْنَ' },
+  },
+  {
+    id: 'fataha', ar: 'فَتَحَ', present: 'يَفْتَحُ', ru: 'открывать', root: 'ف ت ح',
+    past: { ana: 'فَتَحْتُ', anta: 'فَتَحْتَ', anti: 'فَتَحْتِ', antuma: 'فَتَحْتُمَا', antum: 'فَتَحْتُمْ', antunna: 'فَتَحْتُنَّ', huwa: 'فَتَحَ', hiya: 'فَتَحَتْ', huma: 'فَتَحَا', hum: 'فَتَحُوا', hunna: 'فَتَحْنَ' },
+    presentForms: { ana: 'أَفْتَحُ', anta: 'تَفْتَحُ', anti: 'تَفْتَحِينَ', antuma: 'تَفْتَحَانِ', antum: 'تَفْتَحُونَ', antunna: 'تَفْتَحْنَ', huwa: 'يَفْتَحُ', hiya: 'تَفْتَحُ', huma: 'يَفْتَحَانِ', hum: 'يَفْتَحُونَ', hunna: 'يَفْتَحْنَ' },
+  },
+  {
+    id: 'sami3a', ar: 'سَمِعَ', present: 'يَسْمَعُ', ru: 'слышать', root: 'س م ع',
+    past: { ana: 'سَمِعْتُ', anta: 'سَمِعْتَ', anti: 'سَمِعْتِ', antuma: 'سَمِعْتُمَا', antum: 'سَمِعْتُمْ', antunna: 'سَمِعْتُنَّ', huwa: 'سَمِعَ', hiya: 'سَمِعَتْ', huma: 'سَمِعَا', hum: 'سَمِعُوا', hunna: 'سَمِعْنَ' },
+    presentForms: { ana: 'أَسْمَعُ', anta: 'تَسْمَعُ', anti: 'تَسْمَعِينَ', antuma: 'تَسْمَعَانِ', antum: 'تَسْمَعُونَ', antunna: 'تَسْمَعْنَ', huwa: 'يَسْمَعُ', hiya: 'تَسْمَعُ', huma: 'يَسْمَعَانِ', hum: 'يَسْمَعُونَ', hunna: 'يَسْمَعْنَ' },
+  },
+  {
+    id: 'jalasa', ar: 'جَلَسَ', present: 'يَجْلِسُ', ru: 'сидеть', root: 'ج ل س',
+    past: { ana: 'جَلَسْتُ', anta: 'جَلَسْتَ', anti: 'جَلَسْتِ', antuma: 'جَلَسْتُمَا', antum: 'جَلَسْتُمْ', antunna: 'جَلَسْتُنَّ', huwa: 'جَلَسَ', hiya: 'جَلَسَتْ', huma: 'جَلَسَا', hum: 'جَلَسُوا', hunna: 'جَلَسْنَ' },
+    presentForms: { ana: 'أَجْلِسُ', anta: 'تَجْلِسُ', anti: 'تَجْلِسِينَ', antuma: 'تَجْلِسَانِ', antum: 'تَجْلِسُونَ', antunna: 'تَجْلِسْنَ', huwa: 'يَجْلِسُ', hiya: 'تَجْلِسُ', huma: 'يَجْلِسَانِ', hum: 'يَجْلِسُونَ', hunna: 'يَجْلِسْنَ' },
+  },
+];
+
+/* ══════════════════════════════════════════
+   STATE
+   ══════════════════════════════════════════ */
+const KEY = 'til_madinah_v2';
+const defaultState = () => ({
+  srs: {}, exercisesSolved: {}, grammarRead: {},
+  streak: 0, lastActiveDate: null, xp: 0,
+  reviewsToday: 0, reviewsTodayDate: null,
+  dailyGoal: 20, tashkeelOn: true, soundOn: true,
+});
+
+let STATE = (() => {
+  try { return { ...defaultState(), ...(JSON.parse(localStorage.getItem(KEY)) || {}) }; }
+  catch { return defaultState(); }
+})();
+function saveState() { localStorage.setItem(KEY, JSON.stringify(STATE)); }
+
+function todayStr() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function touchActivity() {
+  const today = todayStr();
+  if (STATE.lastActiveDate === today) return;
+  const y = new Date(); y.setDate(y.getDate() - 1);
+  const yStr = `${y.getFullYear()}-${String(y.getMonth()+1).padStart(2,'0')}-${String(y.getDate()).padStart(2,'0')}`;
+  STATE.streak = (STATE.lastActiveDate === yStr) ? STATE.streak + 1 : 1;
+  STATE.lastActiveDate = today;
+  if (STATE.reviewsTodayDate !== today) { STATE.reviewsTodayDate = today; STATE.reviewsToday = 0; }
+  saveState();
+}
+function addXp(n) { STATE.xp = (STATE.xp || 0) + n; saveState(); }
+function bumpReview() {
+  touchActivity();
+  STATE.reviewsToday = (STATE.reviewsToday || 0) + 1;
+  saveState();
+}
+
+const TASHKEEL_RE = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g;
+function stripTashkeel(s) { return s.replace(TASHKEEL_RE, ''); }
+function t(s) { return STATE.tashkeelOn ? s : stripTashkeel(s); }
+
+function normalizeAr(s) {
+  return stripTashkeel(s)
+    .replace(/[أإآا]/g, 'ا')
+    .replace(/[ةه]/g, 'ه')
+    .replace(/[ىي]/g, 'ي')
+    .replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')
+    .replace(/\s+/g, ' ').trim();
+}
+function levenshtein(a, b) {
+  const m = a.length, n = b.length;
+  if (!m) return n; if (!n) return m;
+  const dp = Array.from({length: m+1}, (_, i) => [i, ...Array(n).fill(0)]);
+  for (let j = 1; j <= n; j++) dp[0][j] = j;
+  for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) {
+    const cost = a[i-1] === b[j-1] ? 0 : 1;
+    dp[i][j] = Math.min(dp[i-1][j]+1, dp[i][j-1]+1, dp[i-1][j-1]+cost);
+  }
+  return dp[m][n];
+}
+function fuzzyMatch(input, expected) {
+  const a = normalizeAr(input), b = normalizeAr(expected);
+  if (!a) return 'wrong';
+  if (a === b) return 'correct';
+  const d = levenshtein(a, b);
+  if (d === 1) return 'close';
+  if (d === 2 && Math.max(a.length, b.length) >= 6) return 'close';
+  return 'wrong';
+}
+
+function speakArabic(text) {
+  if (!STATE.soundOn) return;
+  if (!('speechSynthesis' in window)) { showToast('Голос не поддерживается'); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(stripTashkeel(text));
+  u.lang = 'ar-SA'; u.rate = 0.8;
+  speechSynthesis.speak(u);
+}
+
+/* ══════════════════════════════════════════
+   SRS
+   ══════════════════════════════════════════ */
+function getSrs(wordId) {
+  if (!STATE.srs[wordId]) {
+    STATE.srs[wordId] = { interval: 0, ef: 2.5, due: Date.now(), reps: 0, hard: false, hardCount: 0 };
+  }
+  return STATE.srs[wordId];
+}
+function srsUpdate(wordId, quality) {
+  const s = getSrs(wordId);
+  const q5 = [0, 2, 4, 5][quality];
+  if (q5 < 3) { s.reps = 0; s.interval = 0; }
+  else {
+    if (s.reps === 0) s.interval = 1;
+    else if (s.reps === 1) s.interval = 6;
+    else s.interval = Math.round(s.interval * s.ef);
+    s.reps++;
+  }
+  s.ef = Math.max(1.3, s.ef + 0.1 - (5 - q5) * (0.08 + (5 - q5) * 0.02));
+  s.due = Date.now() + s.interval * 86400000;
+  if (quality <= 1) { s.hard = true; s.hardCount = (s.hardCount||0) + 1; }
+  else { if (s.hardCount > 0) s.hardCount--; if (s.hardCount === 0) s.hard = false; }
+  saveState();
+}
+function isDue(wordId) { return getSrs(wordId).due <= Date.now(); }
+
+function allWords() {
+  const out = [];
+  COURSE.books.forEach(b => b.lessons.forEach(l => l.words.forEach(w => {
+    out.push({ ...w, lessonId: l.id, lessonNumber: l.number, bookId: b.id });
+  })));
+  return out;
+}
+function findWord(id) { return allWords().find(w => w.id === id); }
+function findLesson(id) {
+  for (const b of COURSE.books) for (const l of b.lessons) if (l.id === id) return { book: b, lesson: l };
+  return null;
+}
+
+/* ══════════════════════════════════════════
+   NAV
+   ══════════════════════════════════════════ */
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => showScreen(btn.dataset.screen));
+});
+
+function showScreen(name) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('sec-' + name).classList.add('active');
+  document.querySelector(`.tab[data-screen="${name}"]`).classList.add('active');
+  if (name === 'course') renderCourse();
+  if (name === 'practice') renderPractice();
+  if (name === 'conjugation') renderConjugation();
+  if (name === 'roots') renderRoots();
+  if (name === 'progress') renderProgress();
+  updateHeader();
+}
+
+function updateHeader() {
+  document.getElementById('s-streak').textContent = '🔥 ' + (STATE.streak || 0);
+  document.getElementById('s-xp').textContent = STATE.xp || 0;
+  const due = allWords().filter(w => isDue(w.id)).length;
+  document.getElementById('s-due').textContent = due;
+  document.getElementById('tashkeel-btn').classList.toggle('active', STATE.tashkeelOn);
+  document.getElementById('sound-btn').textContent = STATE.soundOn ? '🔊' : '🔇';
+  const badge = document.getElementById('tab-badge-due');
+  if (badge) {
+    badge.textContent = due;
+    badge.classList.toggle('visible', due > 0);
+  }
+}
+
+/* ══════════════════════════════════════════
+   КУРС
+   ══════════════════════════════════════════ */
+let currentLesson = null;
+
+function renderCourse() {
+  const sec = document.getElementById('sec-course');
+  if (currentLesson) { renderLessonDetail(); return; }
+  const book = COURSE.books[0];
+  let html = `
+    <div class="book-header">
+      <div class="book-icon">${book.icon}</div>
+      <div style="flex:1">
+        <div class="book-title">${book.title} · ${COURSE.title}</div>
+        <div class="book-sub">${t(book.subtitle)}</div>
+      </div>
+    </div>
+    <h2>Уроки</h2>
+    <div class="lesson-grid">`;
+  book.lessons.forEach(lesson => {
+    const readiness = lessonReadiness(lesson);
+    const cls = readiness >= 80 ? 'ready' : readiness >= 40 ? 'almost' : 'notready';
+    html += `
+      <div class="lesson-card pressable" data-lesson="${lesson.id}">
+        <div class="lesson-num">${lesson.title}</div>
+        <div class="lesson-title">${t(lesson.topic)}</div>
+        <div class="lesson-progress-row">
+          <div class="mini-bar"><div class="mini-bar-fill" style="width:${readiness}%"></div></div>
+          <span class="readiness ${cls}">${readiness}%</span>
+        </div>
+        <div style="font-size:10px;font-weight:600;color:var(--text-secondary)">
+          ${lesson.words.length} слов · ${lesson.exercises.length} упр.
+        </div>
+      </div>`;
+  });
+  html += `</div>`;
+  sec.innerHTML = html;
+  sec.querySelectorAll('.lesson-card').forEach(c => {
+    c.addEventListener('click', () => {
+      currentLesson = { bookId: 'book1', lessonId: c.dataset.lesson };
+      renderLessonDetail();
+    });
+  });
+}
+
+function lessonReadiness(lesson) {
+  let vocabDone = 0;
+  lesson.words.forEach(w => {
+    const s = getSrs(w.id);
+    if (s.reps >= 2 && !s.hard) vocabDone++;
+  });
+  const vocabPct = lesson.words.length ? (vocabDone / lesson.words.length) * 100 : 100;
+  const gramPct = lesson.grammar.length ? (lesson.grammar.filter(g => STATE.grammarRead[g.id]).length / lesson.grammar.length) * 100 : 100;
+  const exPct = lesson.exercises.length ? (lesson.exercises.filter(e => STATE.exercisesSolved[e.id]).length / lesson.exercises.length) * 100 : 100;
+  return Math.round((vocabPct + gramPct + exPct) / 3);
+}
+
+let lessonSubTab = 'words';
+function renderLessonDetail() {
+  const { book, lesson } = findLesson(currentLesson.lessonId);
+  const sec = document.getElementById('sec-course');
+  const readiness = lessonReadiness(lesson);
+  const cls = readiness >= 80 ? 'ready' : readiness >= 40 ? 'almost' : 'notready';
+  let html = `
+    <button class="back-btn pressable" id="back-to-course">← К урокам</button>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px">
+      <div>
+        <div style="font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-secondary)">
+          ${lesson.title} · ${book.title}
+        </div>
+        <h2 style="margin:4px 0 0">${t(lesson.topic)}</h2>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:9px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-secondary)">Готовность</div>
+        <div class="readiness ${cls}" style="font-size:22px">${readiness}%</div>
+      </div>
+    </div>
+    <div class="sub-tabs">
+      <button class="sub-tab pressable ${lessonSubTab==='words'?'active':''}" data-sub="words">📝 Слова (${lesson.words.length})</button>
+      <button class="sub-tab pressable ${lessonSubTab==='grammar'?'active':''}" data-sub="grammar">📐 Грамматика (${lesson.grammar.length})</button>
+      <button class="sub-tab pressable ${lessonSubTab==='exercises'?'active':''}" data-sub="exercises">✍️ Упражнения (${lesson.exercises.length})</button>
+    </div>
+    <div id="lesson-sub-body"></div>`;
+  sec.innerHTML = html;
+  document.getElementById('back-to-course').onclick = () => { currentLesson = null; renderCourse(); };
+  sec.querySelectorAll('.sub-tab').forEach(b => {
+    b.onclick = () => { lessonSubTab = b.dataset.sub; renderLessonDetail(); };
+  });
+  renderLessonSubBody(lesson);
+}
+
+function renderLessonSubBody(lesson) {
+  const body = document.getElementById('lesson-sub-body');
+  if (!body) return;
+  if (lessonSubTab === 'words') {
+    let html = `<div class="word-list">`;
+    lesson.words.forEach(w => {
+      const s = getSrs(w.id);
+      const status = s.reps === 0 ? 'новое' : s.hard ? 'трудное' : s.reps < 2 ? 'изучение' : 'повторение';
+      html += `
+        <div class="word-item">
+          <div class="wi-ar">${t(w.ar)}</div>
+          <div class="wi-ru">${w.ru}<div class="wi-status">${status}</div></div>
+          <span class="wi-root pressable small-press" data-root="${w.root}" title="Корень">${t(w.root)}</span>
+          <div class="wi-actions">
+            <button class="icon-sm pressable small-press" data-speak="${w.ar}" title="Прослушать">🔊</button>
+          </div>
+        </div>`;
+    });
+    html += `</div>
+      <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-primary pressable" id="practice-lesson">🔁 Слова урока</button>
+        <button class="btn pressable" id="practice-lesson-all">📋 Все подряд</button>
+      </div>`;
+    body.innerHTML = html;
+    body.querySelectorAll('[data-speak]').forEach(b => {
+      b.onclick = () => { speakArabic(b.dataset.speak); b.classList.add('playing'); setTimeout(() => b.classList.remove('playing'), 600); };
+    });
+    body.querySelectorAll('[data-root]').forEach(r => {
+      r.onclick = () => { showScreen('roots'); setTimeout(() => scrollToRoot(r.dataset.root), 100); };
+    });
+    document.getElementById('practice-lesson').onclick = () => startLessonPractice(lesson.id);
+    document.getElementById('practice-lesson-all').onclick = () => startLessonPractice(null);
+  }
+  if (lessonSubTab === 'grammar') {
+    let html = '';
+    lesson.grammar.forEach(g => {
+      const read = STATE.grammarRead[g.id];
+      html += `
+        <div class="grammar-item">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px">
+            <div class="grammar-title">${g.title}</div>
+            <button class="btn btn-sm pressable ${read ? 'btn-success' : ''}" data-grammar="${g.id}">
+              ${read ? '✓ Прочитано' : 'Отметить'}
+            </button>
+          </div>
+          <div class="grammar-body">${g.body}</div>
+          <div class="grammar-examples">
+            ${g.examples.map(ex => `
+              <div class="g-example">
+                <div class="ar">${t(ex.ar)}</div>
+                <div class="ru">${ex.ru}</div>
+                <button class="icon-sm pressable small-press" data-speak="${ex.ar}">🔊</button>
+              </div>`).join('')}
+          </div>
+        </div>`;
+    });
+    body.innerHTML = html;
+    body.querySelectorAll('[data-grammar]').forEach(b => {
+      b.onclick = () => {
+        STATE.grammarRead[b.dataset.grammar] = !STATE.grammarRead[b.dataset.grammar];
+        if (STATE.grammarRead[b.dataset.grammar]) addXp(5);
+        saveState();
+        renderLessonDetail();
+      };
+    });
+    body.querySelectorAll('[data-speak]').forEach(b => b.onclick = () => speakArabic(b.dataset.speak));
+  }
+  if (lessonSubTab === 'exercises') {
+    let html = '';
+    lesson.exercises.forEach(ex => {
+      const solved = STATE.exercisesSolved[ex.id];
+      html += `<div class="exercise-item ${solved ? 'solved' : ''}" id="ex-${ex.id}">`;
+      html += `<div class="ex-header"><span class="ex-type">${exTypeLabel(ex.type)}</span>${solved ? '<span class="ex-solved-badge">✓</span>' : ''}</div>`;
+      html += `<div class="ex-prompt">${t(ex.prompt)}</div>`;
+      if (ex.type === 'choice' || ex.type === 'root') {
+        html += `<div class="choice-grid">`;
+        ex.choices.forEach(c => {
+          const isAr = ex.type === 'choice' ? /[\u0600-\u06FF]/.test(c) : false;
+          html += `<button class="choice-btn pressable ${isAr ? '' : 'ru'}" data-choice="${c}" data-ex="${ex.id}">${t(c)}</button>`;
+        });
+        html += `</div>`;
+      } else {
+        html += `<div class="ex-answer-row">
+          <input type="text" class="ar-input" data-input="${ex.id}" placeholder="اكتب هنا..." dir="auto">
+          <button class="btn btn-primary pressable" data-check="${ex.id}">Проверить</button>
+        </div>`;
+      }
+      html += `<div class="ex-feedback" id="fb-${ex.id}"></div>`;
+      if (ex.hint) html += `<div style="font-size:10px;font-weight:600;color:var(--text-secondary);margin-top:6px">💡 ${ex.hint}</div>`;
+      html += `</div>`;
+    });
+    body.innerHTML = html;
+    body.querySelectorAll('[data-choice]').forEach(b => b.onclick = () => checkChoice(b, b.dataset.ex, b.dataset.choice));
+    body.querySelectorAll('[data-check]').forEach(b => b.onclick = () => checkFill(b.dataset.check));
+    body.querySelectorAll('[data-input]').forEach(inp => {
+      inp.addEventListener('focus', () => openArabicKeyboard(inp));
+      inp.addEventListener('blur', () => setTimeout(() => closeArabicKeyboard(), 200));
+    });
+  }
+}
+
+function exTypeLabel(t) {
+  return { fill: 'Заполни пропуск', choice: 'Выбор', root: 'Корень', plural: 'Множественное', past: 'Прошедшее' }[t] || t;
+}
+function checkChoice(btn, exId, choice) {
+  const { lesson } = findLesson(currentLesson.lessonId);
+  const ex = lesson.exercises.find(e => e.id === exId);
+  const fb = document.getElementById('fb-' + exId);
+  const isCorrect = normalizeAr(choice) === normalizeAr(ex.answer);
+  if (isCorrect) {
+    btn.classList.add('correct');
+    fb.className = 'ex-feedback correct'; fb.textContent = '✓ Верно!';
+    STATE.exercisesSolved[exId] = true;
+    addXp(10); touchActivity(); saveState();
+  } else {
+    btn.classList.add('wrong');
+    fb.className = 'ex-feedback wrong'; fb.textContent = '✗ Неверно. Попробуй ещё.';
+    document.querySelectorAll(`[data-ex="${exId}"]`).forEach(b => {
+      if (normalizeAr(b.dataset.choice) === normalizeAr(ex.answer)) b.classList.add('correct');
+    });
+  }
+}
+function checkFill(exId) {
+  const { lesson } = findLesson(currentLesson.lessonId);
+  const ex = lesson.exercises.find(e => e.id === exId);
+  const inp = document.querySelector(`[data-input="${exId}"]`);
+  const fb = document.getElementById('fb-' + exId);
+  const res = fuzzyMatch(inp.value, ex.answer);
+  if (res === 'correct' || res === 'close') {
+    fb.className = 'ex-feedback ' + (res === 'correct' ? 'correct' : 'close');
+    fb.textContent = res === 'correct' ? '✓ Верно!' : '✓ Близко к правильному (учтены огласовки).';
+    STATE.exercisesSolved[exId] = true;
+    addXp(10); touchActivity(); saveState();
+    document.getElementById('ex-' + exId).classList.add('solved');
+  } else {
+    fb.className = 'ex-feedback wrong';
+    fb.textContent = '✗ Неверно. Правильно: ' + t(ex.answer);
+  }
+}
+
+/* ══════════════════════════════════════════
+   ПОВТОРЕНИЕ
+   ══════════════════════════════════════════ */
+let session = null;
+function renderPractice() {
+  const sec = document.getElementById('sec-practice');
+  if (!session) {
+    const words = allWords();
+    const due = words.filter(w => isDue(w.id));
+    const hard = due.filter(w => getSrs(w.id).hard);
+    sec.innerHTML = `
+      <h2>Повторение</h2>
+      <div class="stat-grid">
+        <div class="stat-card"><div class="val">${words.length}</div><div class="lbl">Всего слов</div></div>
+        <div class="stat-card"><div class="val">${due.length}</div><div class="lbl">К повтору</div></div>
+        <div class="stat-card"><div class="val danger">${hard.length}</div><div class="lbl">Трудных</div></div>
+        <div class="stat-card"><div class="val success">${STATE.reviewsToday||0}/${STATE.dailyGoal}</div><div class="lbl">Сегодня</div></div>
+      </div>
+      <div class="card">
+        <h3>Начать сессию</h3>
+        <p style="font-size:12px;color:var(--text-secondary);margin-bottom:14px">
+          Карточки сами выбирают тип: новое слово — flip, освоенное — выбор из 4, зрелое — ввод с проверкой орфографии.
+        </p>
+        <button class="btn btn-primary btn-lg pressable" id="start-due">🔁 Повторить всё (${due.length})</button>
+        <button class="btn btn-lg pressable" id="start-all" style="margin-left:8px">📋 Все подряд</button>
+      </div>`;
+    document.getElementById('start-due').onclick = () => startSession(due.length ? due.map(w => w.id) : allWords().map(w => w.id));
+    document.getElementById('start-all').onclick = () => startSession(allWords().map(w => w.id));
+    return;
+  }
+  renderSessionCard(sec);
+}
+
+function startLessonPractice(lessonId) {
+  const ids = lessonId
+    ? allWords().filter(w => w.lessonId === lessonId).map(w => w.id)
+    : allWords().map(w => w.id);
+  session = { ids, idx: 0, flipped: false, correct: 0, wrong: 0 };
+  showScreen('practice');
+  document.getElementById('sec-practice').innerHTML = '';
+  renderSessionCard(document.getElementById('sec-practice'));
+}
+function startSession(ids) {
+  session = { ids: shuffle(ids), idx: 0, flipped: false, correct: 0, wrong: 0 };
+  renderSessionCard(document.getElementById('sec-practice'));
+}
+
+function pickCardType(wordId) {
+  const s = getSrs(wordId);
+  if (s.reps === 0) return 'flip';
+  if (s.reps <= 2) return Math.random() > 0.3 ? 'choice' : 'flip';
+  return Math.random() > 0.5 ? 'type' : 'choice';
+}
+
+function renderSessionCard(sec) {
+  if (!session) return;
+  if (session.idx >= session.ids.length) {
+    sec.innerHTML = `
+      <div class="session-done">
+        <div class="big">✅</div>
+        <h3>Сессия завершена!</h3>
+        <p>Повторено: ${session.ids.length} · Верно: ${session.correct} · Ошибок: ${session.wrong}</p>
+        <button class="btn btn-primary pressable" id="session-again">Ещё раз</button>
+        <button class="btn pressable" id="session-done-btn" style="margin-left:8px">Готово</button>
+      </div>`;
+    document.getElementById('session-again').onclick = () => startSession(session.ids);
+    document.getElementById('session-done-btn').onclick = () => { session = null; renderPractice(); updateHeader(); };
+    return;
+  }
+  const wordId = session.ids[session.idx];
+  const w = findWord(wordId);
+  const cardType = session.cardType || pickCardType(wordId);
+  session.cardType = cardType;
+  const total = session.ids.length;
+  let html = `
+    <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${(session.idx/total)*100}%"></div></div>
+    <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--text-secondary);width:100%;max-width:520px;margin:0 auto;text-transform:uppercase;letter-spacing:0.08em">
+      <span>${session.idx + 1} / ${total}</span>
+      <span>${t(w.ar)} · ${w.ru}</span>
+    </div>`;
+
+  if (cardType === 'flip') html += renderFlipCard(w);
+  else if (cardType === 'choice') html += renderChoiceCard(w);
+  else if (cardType === 'type') html += renderTypeCard(w);
+
+  sec.innerHTML = html;
+
+  if (cardType === 'flip') {
+    const card = document.getElementById('flip-card');
+    card.onclick = () => {
+      document.getElementById('flip-inner').classList.toggle('flipped');
+      document.getElementById('rating-btns').style.display = 'flex';
+      session.flipped = true;
+    };
+    document.querySelectorAll('#rating-btns [data-q]').forEach(b => {
+      b.onclick = (e) => {
+        e.stopPropagation();
+        const q = parseInt(b.dataset.q);
+        srsUpdate(w.id, q); bumpReview();
+        addXp([0, 2, 5, 8][q]);
+        if (q >= 2) session.correct++; else session.wrong++;
+        session.idx++; session.cardType = null; session.flipped = false;
+        renderSessionCard(document.getElementById('sec-practice'));
+        updateHeader();
+      };
+    });
+  }
+  if (cardType === 'choice') {
+    sec.querySelectorAll('[data-choice-id]').forEach(b => {
+      b.onclick = () => handleChoiceAnswer(w, b);
+    });
+  }
+  if (cardType === 'type') {
+    const inp = document.getElementById('type-input');
+    inp.focus();
+    inp.addEventListener('focus', () => openArabicKeyboard(inp));
+    inp.addEventListener('blur', () => setTimeout(() => closeArabicKeyboard(), 200));
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') handleTypeAnswer(w, inp.value); });
+    document.getElementById('type-check').onclick = () => handleTypeAnswer(w, inp.value);
+  }
+}
+
+function renderFlipCard(w) {
+  return `
+    <div class="flip-card" id="flip-card">
+      <div class="flip-inner" id="flip-inner">
+        <div class="flip-front">
+          <div class="card-hint">Переведи слово</div>
+          <div class="card-word">${t(w.ar)}</div>
+          <div class="card-prompt">Нажми, чтобы показать ответ</div>
+        </div>
+        <div class="flip-back">
+          <div class="card-hint">Перевод</div>
+          <div class="card-trans">${w.ru}</div>
+          <div class="card-hint ar" style="color:var(--gold);font-size:14px;font-family:'Amiri',serif">${t(w.root)}</div>
+          <div class="card-prompt">Оцени, как ты знал слово</div>
+        </div>
+      </div>
+    </div>
+    <div class="rating-btns" id="rating-btns" style="display:none">
+      <button class="btn btn-danger pressable" data-q="0">❌ Не знаю</button>
+      <button class="btn pressable" data-q="1">😐 Трудно</button>
+      <button class="btn btn-success pressable" data-q="2">✅ Знаю</button>
+      <button class="btn btn-primary pressable" data-q="3">⚡ Легко</button>
+    </div>`;
+}
+
+function renderChoiceCard(w) {
+  const all = allWords().filter(x => x.id !== w.id);
+  const distractors = shuffle(all).slice(0, 3).map(x => x.ru);
+  const options = shuffle([w.ru, ...distractors]);
+  return `
+    <div class="card" style="max-width:520px;margin:0 auto;text-align:center">
+      <div class="card-hint" style="margin-bottom:8px">Выбери перевод</div>
+      <div class="card-word" style="margin:14px 0;font-size:42px">${t(w.ar)}</div>
+      <button class="icon-sm pressable small-press" style="margin:0 auto" onclick="speakArabic('${w.ar}')">🔊</button>
+    </div>
+    <div class="choice-grid" style="max-width:520px;margin:0 auto;width:100%">
+      ${options.map(o => `<button class="choice-btn ru pressable" data-choice-id="${o}">${o}</button>`).join('')}
+    </div>`;
+}
+function handleChoiceAnswer(w, btn) {
+  const correct = btn.dataset.choiceId === w.ru;
+  if (correct) {
+    btn.classList.add('correct');
+    srsUpdate(w.id, 2); addXp(5); session.correct++;
+  } else {
+    btn.classList.add('wrong');
+    document.querySelectorAll('[data-choice-id]').forEach(b => {
+      if (b.dataset.choiceId === w.ru) b.classList.add('correct');
+    });
+    srsUpdate(w.id, 0); session.wrong++;
+  }
+  bumpReview();
+  setTimeout(() => {
+    session.idx++; session.cardType = null;
+    renderSessionCard(document.getElementById('sec-practice'));
+    updateHeader();
+  }, 700);
+}
+
+function renderTypeCard(w) {
+  return `
+    <div class="card" style="max-width:520px;margin:0 auto;text-align:center">
+      <div class="card-hint" style="margin-bottom:8px">Напиши перевод по-арабски</div>
+      <div class="card-trans" style="margin:10px 0;font-size:24px">${w.ru}</div>
+      <div class="card-hint ar" style="color:var(--gold);font-size:16px;font-family:'Amiri',serif">${t(w.root)}</div>
+    </div>
+    <div class="ex-answer-row" style="max-width:520px;margin:0 auto;width:100%">
+      <input type="text" class="ar-input" id="type-input" placeholder="اكتب هنا..." dir="auto" autocomplete="off">
+      <button class="btn btn-primary pressable" id="type-check">Проверить</button>
+    </div>`;
+}
+function handleTypeAnswer(w, value) {
+  const res = fuzzyMatch(value, w.ar);
+  const fb = document.createElement('div');
+  fb.className = 'ex-feedback ' + (res === 'correct' ? 'correct' : res === 'close' ? 'close' : 'wrong');
+  fb.style.textAlign = 'center'; fb.style.maxWidth = '520px';
+  fb.style.margin = '10px auto 0'; fb.style.fontWeight = '800'; fb.style.fontSize = '12px';
+  fb.textContent = res === 'correct' ? '✓ Верно!' :
+    res === 'close' ? '✓ Близко (учитываю огласовки)' :
+    '✗ Правильно: ' + t(w.ar);
+  document.getElementById('type-check').insertAdjacentElement('afterend', fb);
+  if (res === 'correct') { srsUpdate(w.id, 3); addXp(8); session.correct++; }
+  else if (res === 'close') { srsUpdate(w.id, 2); addXp(5); session.correct++; }
+  else { srsUpdate(w.id, 0); session.wrong++; }
+  bumpReview();
+  document.getElementById('type-input').disabled = true;
+  document.getElementById('type-check').disabled = true;
+  setTimeout(() => {
+    session.idx++; session.cardType = null;
+    renderSessionCard(document.getElementById('sec-practice'));
+    updateHeader();
+  }, 1200);
+}
+
+/* ══════════════════════════════════════════
+   СПРЯЖЕНИЕ
+   ══════════════════════════════════════════ */
+let currentVerb = 'kataba';
+let conjugationMode = 'past';
+let conjTrainerQ = null;
+
+function renderConjugation() {
+  const sec = document.getElementById('sec-conjugation');
+  const verb = VERBS.find(v => v.id === currentVerb);
+  let html = `<h2>Спряжение (صَرْف)</h2>
+    <div class="verb-picker">`;
+  VERBS.forEach(v => {
+    html += `<div class="verb-chip pressable small-press ${v.id === currentVerb ? 'active' : ''}" data-verb="${v.id}">
+      <div class="ar">${t(v.ar)}</div>
+      <div class="ru">${v.ru}</div>
+    </div>`;
+  });
+  html += `</div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px">
+        <div>
+          <div style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-secondary)">
+            Корень: <span class="ar" style="color:var(--gold);font-size:16px">${t(verb.root)}</span>
+          </div>
+          <h3 style="margin:4px 0 0">${t(verb.ar)} — ${t(verb.present)} <span style="font-size:12px;color:var(--text-secondary);font-family:'Montserrat',sans-serif;font-weight:600">(${verb.ru})</span></h3>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-sm pressable ${conjugationMode==='past'?'btn-primary':''}" data-mode="past">المَاضِي</button>
+          <button class="btn btn-sm pressable ${conjugationMode==='present'?'btn-primary':''}" data-mode="present">المُضَارِع</button>
+        </div>
+      </div>
+      <table class="conj-table">
+        <thead><tr><th>Местоимение</th><th>${conjugationMode === 'past' ? 'Прошедшее' : 'Настоящее'}</th></tr></thead>
+        <tbody>`;
+  PRONOUNS.forEach(p => {
+    const form = conjugationMode === 'past' ? verb.past[p.id] : verb.presentForms[p.id];
+    html += `<tr>
+      <td class="pron"><span class="ar">${t(p.ar)}</span> · ${p.ru}</td>
+      <td class="form" data-speak="${form}">${t(form)}</td>
+    </tr>`;
+  });
+  html += `</tbody></table></div>
+    <div class="conj-trainer">
+      <h3>Тренажёр спряжения</h3>
+      <p style="font-size:12px;color:var(--text-secondary);margin-bottom:14px">
+        Дано местоимение и время — напиши форму. Огласовки опциональны.
+      </p>
+      <div id="conj-q-area"></div>
+    </div>`;
+  sec.innerHTML = html;
+  sec.querySelectorAll('[data-verb]').forEach(c => c.onclick = () => { currentVerb = c.dataset.verb; conjTrainerQ = null; renderConjugation(); });
+  sec.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { conjugationMode = b.dataset.mode; renderConjugation(); });
+  sec.querySelectorAll('.conj-table td.form').forEach(td => td.onclick = () => speakArabic(td.dataset.speak));
+  renderConjTrainerQ();
+}
+
+function renderConjTrainerQ() {
+  const area = document.getElementById('conj-q-area');
+  if (!area) return;
+  if (!conjTrainerQ) conjTrainerQ = newConjQuestion();
+  const { verb, pronoun, mode } = conjTrainerQ;
+  const correct = mode === 'past' ? verb.past[pronoun.id] : verb.presentForms[pronoun.id];
+  area.innerHTML = `
+    <div class="conj-q">
+      <div class="pron">${t(pronoun.ar)}</div>
+      <div class="verb">${verb.ru} · ${mode === 'past' ? 'прошедшее' : 'настоящее'}</div>
+    </div>
+    <div class="conj-answer">
+      <input type="text" class="ar-input" id="conj-input" placeholder="اكتب هنا..." dir="auto" autocomplete="off">
+      <button class="btn btn-primary pressable" id="conj-check">Проверить</button>
+    </div>
+    <div class="ex-feedback" id="conj-feedback" style="text-align:center;margin-top:10px;font-weight:800;font-size:12px"></div>
+    <div style="text-align:center;margin-top:12px">
+      <button class="btn btn-sm pressable" id="conj-next">Следующий →</button>
+    </div>`;
+  const inp = document.getElementById('conj-input');
+  inp.focus();
+  inp.addEventListener('focus', () => openArabicKeyboard(inp));
+  inp.addEventListener('blur', () => setTimeout(() => closeArabicKeyboard(), 200));
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') checkConj(); });
+  document.getElementById('conj-check').onclick = checkConj;
+  document.getElementById('conj-next').onclick = () => { conjTrainerQ = newConjQuestion(); renderConjTrainerQ(); };
+  function checkConj() {
+    const res = fuzzyMatch(inp.value, correct);
+    const fb = document.getElementById('conj-feedback');
+    if (res === 'correct') { fb.className = 'ex-feedback correct'; fb.textContent = '✓ Верно!'; addXp(5); touchActivity(); }
+    else if (res === 'close') { fb.className = 'ex-feedback close'; fb.textContent = '✓ Близко к правильному'; addXp(3); }
+    else { fb.className = 'ex-feedback wrong'; fb.textContent = '✗ Правильно: ' + t(correct); }
+    inp.disabled = true;
+    document.getElementById('conj-check').disabled = true;
+  }
+}
+function newConjQuestion() {
+  return {
+    verb: VERBS.find(v => v.id === currentVerb),
+    pronoun: PRONOUNS[Math.floor(Math.random() * PRONOUNS.length)],
+    mode: conjugationMode,
+  };
+}
+
+/* ══════════════════════════════════════════
+   КОРНИ
+   ══════════════════════════════════════════ */
+function renderRoots() {
+  const sec = document.getElementById('sec-roots');
+  const groups = {};
+  allWords().forEach(w => {
+    if (!groups[w.root]) groups[w.root] = [];
+    groups[w.root].push(w);
+  });
+  let html = `<h2>Корни (جُذُور)</h2>
+    <p style="font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:16px;line-height:1.6">
+      Арабский язык строится на корнях из трёх согласных. Однокоренные слова связаны по смыслу — учить их вместе эффективнее.
+    </p>`;
+  Object.keys(groups).sort().forEach(root => {
+    const list = groups[root];
+    html += `
+      <div class="root-group" data-root="${root}">
+        <div class="root-head">
+          <div class="root-name">${t(root)}</div>
+          <div class="root-count">${list.length} слов</div>
+        </div>
+        <div class="root-words">
+          ${list.map(w => `
+            <div class="root-word">
+              <span class="ar">${t(w.ar)}</span>
+              <span class="ru">${w.ru}</span>
+              <span class="lesson-tag">Урок ${w.lessonNumber}</span>
+            </div>`).join('')}
+        </div>
+      </div>`;
+  });
+  sec.innerHTML = html;
+}
+function scrollToRoot(root) {
+  const el = document.querySelector(`.root-group[data-root="${root}"]`);
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.style.boxShadow = 'var(--shadow-in-sm)';
+    setTimeout(() => el.style.boxShadow = '', 2000);
+  }
+}
+
+/* ══════════════════════════════════════════
+   ПРОГРЕСС
+   ══════════════════════════════════════════ */
+function renderProgress() {
+  const sec = document.getElementById('sec-progress');
+  const words = allWords();
+  const mastered = words.filter(w => { const s = getSrs(w.id); return s.reps >= 2 && !s.hard; }).length;
+  const hard = words.filter(w => getSrs(w.id).hard).length;
+  const pct = words.length ? Math.round(mastered / words.length * 100) : 0;
+  const goalPct = Math.min(100, Math.round((STATE.reviewsToday||0) / (STATE.dailyGoal||20) * 100));
+  sec.innerHTML = `
+    <h2>Прогресс</h2>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="val streak">🔥 ${STATE.streak||0}</div><div class="lbl">Дней подряд</div></div>
+      <div class="stat-card"><div class="val xp">${STATE.xp||0}</div><div class="lbl">XP</div></div>
+      <div class="stat-card"><div class="val success">${mastered}</div><div class="lbl">Освоено</div></div>
+      <div class="stat-card"><div class="val danger">${hard}</div><div class="lbl">Трудных</div></div>
+    </div>
+    <div class="daily-goal">
+      <div class="goal-head">
+        <span style="font-weight:800;font-size:13px">Дневная цель</span>
+        <span style="font-size:11px;font-weight:700;color:var(--text-secondary)">${STATE.reviewsToday||0} / ${STATE.dailyGoal} повторений</span>
+      </div>
+      <div class="goal-progress"><div class="fill" style="width:${goalPct}%"></div></div>
+      <div style="font-size:11px;font-weight:600;color:var(--text-secondary)">
+        ${goalPct >= 100 ? '🎉 Цель достигнута!' : `Осталось ${Math.max(0, (STATE.dailyGoal||20) - (STATE.reviewsToday||0))} повторений`}
+      </div>
+    </div>
+    <div class="card">
+      <h3>${COURSE.title}, ${COURSE.books[0].title}</h3>
+      <div class="goal-head">
+        <span style="font-size:11px;font-weight:700;color:var(--text-secondary)">Освоено: ${mastered} / ${words.length}</span>
+        <span style="font-size:13px;font-weight:800;color:var(--accent)">${pct}%</span>
+      </div>
+      <div class="goal-progress"><div class="fill" style="width:${pct}%"></div></div>
+      <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-primary btn-sm pressable" id="share-progress">📤 Поделиться</button>
+        <button class="btn btn-sm btn-danger pressable" id="reset-all">🗑 Сбросить</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>👥 Для марказа</h3>
+      <p style="font-size:12px;font-weight:600;color:var(--text-secondary);line-height:1.6;margin-bottom:10px">
+        В полной версии: Telegram-бот, оффлайн PWA, отчёт группы, лидерборд.
+      </p>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        ${['Telegram-бот', 'Оффлайн PWA', 'Отчёт группы', 'Лидерборд'].map(x =>
+          `<span style="background:var(--bg);padding:6px 12px;border-radius:8px;box-shadow:var(--shadow-in-xs);font-size:10px;font-weight:700;color:var(--text-secondary);letter-spacing:0.06em;text-transform:uppercase">${x}</span>`
+        ).join('')}
+      </div>
+    </div>`;
+  document.getElementById('share-progress').onclick = () => {
+    const text = `📚 ${COURSE.title}\n🔥 Streak: ${STATE.streak||0} дн.\n⭐ XP: ${STATE.xp||0}\n✅ Освоено: ${mastered}/${words.length} (${pct}%)`;
+    if (navigator.share) navigator.share({ title: 'Мой прогресс', text }).catch(() => {});
+    else if (navigator.clipboard) { navigator.clipboard.writeText(text); showToast('Скопировано — отправь учителю'); }
+  };
+  document.getElementById('reset-all').onclick = () => {
+    if (!confirm('Сбросить весь прогресс?')) return;
+    STATE = defaultState(); saveState();
+    renderProgress(); updateHeader();
+  };
+}
+
+/* ══════════════════════════════════════════
+   АРАБСКАЯ КЛАВИАТУРА
+   ══════════════════════════════════════════ */
+const KB_ROWS = [
+  ['ض','ص','ث','ق','ف','غ','ع','ه','خ','ح','ج','د'],
+  ['ش','س','ي','ب','ل','ا','ت','ن','م','ك','ط'],
+  ['ئ','ء','ؤ','ر','ى','ة','و','ز','ظ','ذ'],
+];
+let kbTarget = null;
+function initArabicKeyboard() {
+  const kb = document.getElementById('arabic-kb');
+  let html = '';
+  KB_ROWS.forEach(row => {
+    html += `<div class="kb-row">` + row.map(k => `<button class="kb-key" data-k="${k}">${k}</button>`).join('') + `</div>`;
+  });
+  html += `<div class="kb-row">
+    <button class="kb-key wide" data-k=" ">Пробел</button>
+    <button class="kb-key wide" data-act="back">⌫ Back</button>
+    <button class="kb-key wide" data-act="close">✕</button>
+  </div>`;
+  kb.innerHTML = html;
+  kb.addEventListener('click', e => {
+    const key = e.target.closest('[data-k]');
+    const act = e.target.closest('[data-act]');
+    if (key && kbTarget) { kbTarget.value += key.dataset.k; kbTarget.focus(); }
+    else if (act && kbTarget) {
+      if (act.dataset.act === 'back') kbTarget.value = kbTarget.value.slice(0, -1);
+      if (act.dataset.act === 'close') closeArabicKeyboard();
+      kbTarget.focus();
+    }
+  });
+}
+function openArabicKeyboard(input) {
+  kbTarget = input;
+  document.getElementById('arabic-kb').classList.add('open');
+}
+function closeArabicKeyboard() {
+  document.getElementById('arabic-kb').classList.remove('open');
+  kbTarget = null;
+}
+
+/* ══════════════════════════════════════════
+   УТИЛИТЫ
+   ══════════════════════════════════════════ */
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+function showToast(msg) {
+  const el = document.createElement('div');
+  el.className = 'toast'; el.textContent = msg;
+  document.body.appendChild(el);
+  setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 400); }, 2000);
+}
+
+/* ── Кнопки в шапке ── */
+document.getElementById('tashkeel-btn').onclick = () => {
+  STATE.tashkeelOn = !STATE.tashkeelOn; saveState(); updateHeader();
+  const active = document.querySelector('.section.active');
+  if (active.id === 'sec-course') { if (currentLesson) renderLessonDetail(); else renderCourse(); }
+  if (active.id === 'sec-practice') renderPractice();
+  if (active.id === 'sec-conjugation') renderConjugation();
+  if (active.id === 'sec-roots') renderRoots();
+};
+document.getElementById('sound-btn').onclick = () => {
+  STATE.soundOn = !STATE.soundOn; saveState(); updateHeader();
+  if (!STATE.soundOn) speechSynthesis.cancel();
+};
+
+/* ── PWA manifest ── */
+(function setupPWA() {
+  const manifest = {
+    name: 'Тил — Мединский курс', short_name: 'Тил',
+    start_url: '.', display: 'standalone',
+    background_color: '#eceef3', theme_color: '#eceef3',
+    icons: [{ src: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="%23eceef3"/><text x="50" y="68" font-size="56" text-anchor="middle" fill="%23f28c28" font-family="serif">ت</text></svg>', sizes: '512x512', type: 'image/svg+xml' }],
+  };
+  const link = document.createElement('link');
+  link.rel = 'manifest';
+  link.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/json' }));
+  document.head.appendChild(link);
+})();
+
+/* ── Init ── */
+function init() {
+  initArabicKeyboard();
+  updateHeader();
+  renderCourse();
+}
+init();
+</script>
+</body>
+</html>
